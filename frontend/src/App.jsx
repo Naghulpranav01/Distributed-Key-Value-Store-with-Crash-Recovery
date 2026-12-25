@@ -25,9 +25,9 @@ import {
 } from "recharts";
 
 const NODES = [
-  { id: "node-1", url: "http://localhost:8001", ws: "ws://localhost:8001/ws" },
-  { id: "node-2", url: "http://localhost:8002", ws: "ws://localhost:8002/ws" },
-  { id: "node-3", url: "http://localhost:8003", ws: "ws://localhost:8003/ws" },
+  { id: "node-1", url: "https://distributed-key-value-store-with-crash.onrender.com", ws: "wss://distributed-key-value-store-with-crash.onrender.com/ws" },
+  { id: "node-2", url: "https://distributed-key-value-store-with-crash.onrender.com", ws: "wss://distributed-key-value-store-with-crash.onrender.com/ws" },
+  { id: "node-3", url: "https://distributed-key-value-store-with-crash.onrender.com", ws: "wss://distributed-key-value-store-with-crash.onrender.com/ws" },
 ];
 
 export default function App() {
