@@ -1,0 +1,57 @@
+services:
+  node-1:
+    build: ./backend
+    container_name: kv-node-1
+    ports:
+      - "8001:8000"
+    environment:
+      - NODE_ID=node-1
+      - DATA_DIR=/data
+      - SEGMENT_MAX_BYTES=65536
+      - INITIAL_LEADER=node-1
+      - PEERS=node-2=http://node-2:8000,node-3=http://node-3:8000
+    volumes:
+      - node1_data:/data
+
+  node-2:
+    build: ./backend
+    container_name: kv-node-2
+    ports:
+      - "8002:8000"
+    environment:
+      - NODE_ID=node-2
+      - DATA_DIR=/data
+      - SEGMENT_MAX_BYTES=65536
+      - INITIAL_LEADER=node-1
+      - PEERS=node-1=http://node-1:8000,node-3=http://node-3:8000
+    volumes:
+      - node2_data:/data
+
+  node-3:
+    build: ./backend
+    container_name: kv-node-3
+    ports:
+      - "8003:8000"
+    environment:
+      - NODE_ID=node-3
+      - DATA_DIR=/data
+      - SEGMENT_MAX_BYTES=65536
+      - INITIAL_LEADER=node-1
+      - PEERS=node-1=http://node-1:8000,node-2=http://node-2:8000
+    volumes:
+      - node3_data:/data
+
+  frontend:
+    build: ./frontend
+    container_name: kv-dashboard
+    ports:
+      - "3000:80"
+    depends_on:
+      - node-1
+      - node-2
+      - node-3
+
+volumes:
+  node1_data:
+  node2_data:
+  node3_data:
